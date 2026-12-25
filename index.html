@@ -3,50 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nakshatra — Portfolio</title>
+  <meta name="theme-color" content="#f7eef2" />
+
+  <title>Nakshatra Pradeep Ahire — Developer Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Nakshatra Pradeep Ahire — third-year Information Technology student at SVKM's College of Engineering, Shirpur. Building web apps, exploring ML &amp; cybersecurity, and shipping projects fast."
+  />
+
+  <meta property="og:title" content="Nakshatra Pradeep Ahire — nakshatra.dev" />
+  <meta
+    property="og:description"
+    content="Less theory in my notes, more live URLs on the internet. Web apps, ML &amp; cybersecurity builds."
+  />
+  <meta property="og:type" content="website" />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d182b' stroke='%23e88db5' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='32' fill='%23fff6f9'%3En%3Ctspan fill='%23ff4d94'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E"
+  />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js-ready');</script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#top"><span class="logo-dot"></span>NAKSHATRA</a>
-    <nav class="nav-links">
-      <a href="#hearts">3D Hearts</a>
-      <a href="#stack">Stack</a>
-      <a href="#services">Services</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- 1. STICKY NAVBAR -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="nakshatra.dev home">
+        nakshatra<span class="brand-dot">.</span><span class="brand-tld">dev</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link nav-cta">Contact</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+
+    <nav class="nav-mobile" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </div>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <p class="eyebrow">PORTFOLIO // 2026</p>
-      <h1 class="hero-name">NAKSHATRA</h1>
-      <p class="hero-sub">
-        Building crisp interfaces, interactive <span class="gradient-text">web experiences</span>, and practical code.
-      </p>
-      <div class="stats">
-        <div><strong>2+</strong><span>INTERNSHIPS</span></div>
-        <div><strong>6+</strong><span>PROJECTS SHIPPED</span></div>
-        <div><strong>100%</strong><span>HAND-CODED</span></div>
+  <main id="main-content">
+    <!-- 2. HERO SECTION -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Google Gemini Student Ambassador '26</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            Nakshatra<br />Pradeep Ahire
+          </h1>
+
+          <p class="hero-tagline">
+            Less theory in my notes, <span class="accent-text">more live URLs</span> on the internet.
+          </p>
+
+          <p class="hero-subintro">
+            Third-year Information Technology student at SVKM's College of Engineering, Shirpur.
+            Building web apps, exploring ML &amp; cybersecurity, and shipping projects fast.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              View Projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Developer profile snapshot">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-path">~/nakshatra/profile.json</span>
+          </div>
+          <div class="hero-card-body">
+            <div class="code-line"><span class="c-muted">{</span></div>
+            <div class="code-line indent">
+              <span class="c-key">"role"</span><span class="c-muted">:</span>
+              <span class="c-str">"IT Undergrad · 3rd Year"</span><span class="c-muted">,</span>
+            </div>
+            <div class="code-line indent">
+              <span class="c-key">"campus"</span><span class="c-muted">:</span>
+              <span class="c-str">"SVKM's COE, Shirpur"</span><span class="c-muted">,</span>
+            </div>
+            <div class="code-line indent">
+              <span class="c-key">"focus"</span><span class="c-muted">:</span>
+              <span class="c-muted">[</span><span class="c-accent">"Web"</span><span class="c-muted">,</span>
+              <span class="c-accent">"ML"</span><span class="c-muted">,</span>
+              <span class="c-accent">"Cybersec"</span><span class="c-muted">],</span>
+            </div>
+            <div class="code-line indent">
+              <span class="c-key">"mode"</span><span class="c-muted">:</span>
+              <span class="c-str">"10-day sprint builds"</span><span class="c-muted">,</span>
+            </div>
+            <div class="code-line indent">
+              <span class="c-key">"location"</span><span class="c-muted">:</span>
+              <span class="c-str">"Shirpur, Maharashtra"</span>
+            </div>
+            <div class="code-line"><span class="c-muted">}</span></div>
+          </div>
+          <div class="hero-card-footer">
+            <span class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Shipping fast &amp; open to collabs
+            </span>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="heart-section" id="hearts">
+    <!-- 3D HEARTS WAVE -->
+    <section class="heart-section reveal" id="hearts" aria-label="Interactive 3D hearts wave">
       <div class="heart-grid" id="heartGrid"></div>
     </section>
 
-    <div class="marquee-wrapper" id="stack">
+    <!-- TECH STACK MARQUEE -->
+    <div class="marquee-wrapper" aria-label="Tech stack marquee">
       <div class="marquee-track">
         <i class="devicon-html5-plain" title="HTML5"></i>
         <i class="devicon-css3-plain" title="CSS3"></i>
         <i class="devicon-javascript-plain" title="JavaScript"></i>
         <i class="devicon-python-plain" title="Python"></i>
-        <i class="devicon-mysql-plain-wordmark" title="MySQL"></i>
-        <i class="devicon-postgresql-plain" title="PostgreSQL"></i>
+        <i class="devicon-c-plain" title="C"></i>
+        <i class="devicon-mysql-plain-wordmark" title="SQL / MySQL"></i>
         <i class="devicon-react-original" title="React"></i>
         <i class="devicon-git-plain" title="Git"></i>
 
@@ -54,22 +179,79 @@
         <i class="devicon-css3-plain" aria-hidden="true"></i>
         <i class="devicon-javascript-plain" aria-hidden="true"></i>
         <i class="devicon-python-plain" aria-hidden="true"></i>
+        <i class="devicon-c-plain" aria-hidden="true"></i>
         <i class="devicon-mysql-plain-wordmark" aria-hidden="true"></i>
-        <i class="devicon-postgresql-plain" aria-hidden="true"></i>
         <i class="devicon-react-original" aria-hidden="true"></i>
         <i class="devicon-git-plain" aria-hidden="true"></i>
       </div>
     </div>
 
-    <section class="services" id="services">
-      <p class="section-label">04 — WHAT I DO</p>
-      <h2>MY <span class="gradient-text">SERVICES</span></h2>
-      <p class="section-copy">
-        Frontend engineering, responsive layouts, and clean deployments from local Git to production.
-      </p>
-    </section>
-  </main>
+    <!-- ABOUT SNAPSHOT (#about) -->
+    <section class="section section-about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-strip reveal">
+          <div class="about-main">
+            <p class="eyebrow">01 / About</p>
+            <h2 class="section-title" id="about-title">Built by shipping, not just studying.</h2>
+            <p class="about-copy">
+              I'm based in Shirpur, Maharashtra, pursuing my third year in Information Technology at
+              SVKM's College of Engineering. Whether I'm prototyping a frontend tool in a 10-day
+              sprint, exploring machine learning pipelines, or digging into cybersecurity
+              fundamentals, I like turning concepts into live, shareable URLs.
+            </p>
+          </div>
 
-  <script src="script.js"></script>
-</body>
-</html>
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-value">10-Day</span>
+              <span class="stat-label">Sprint build cadence</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">2×</span>
+              <span class="stat-label">Industry internships</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">1st</span>
+              <span class="stat-label">Cybersec poster prize</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS SECTION (#skills) -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">02 / Skills</p>
+          <h2 class="section-title" id="skills-title">Tools &amp; focus areas</h2>
+          <p class="section-subtitle">
+            Core languages I think in and the domains where I spend most of my build hours.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <div>
+                <h3 class="skill-group-title">Languages &amp; Core</h3>
+                <p class="skill-group-desc">Foundations for problem solving, scripting &amp; data.</p>
+              </div>
+            </div>
+            <ul class="pill-list" aria-label="Languages and core skills">
+              <li class="skill-pill">Python</li>
+              <li class="skill-pill">C</li>
+              <li class="skill-pill">SQL</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke

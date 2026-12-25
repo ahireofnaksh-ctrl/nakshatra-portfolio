@@ -1,3 +1,4 @@
+// 1. 60-element 3D animated hearts grid
 const heartGrid = document.getElementById('heartGrid');
 
 if (heartGrid) {
@@ -33,3 +34,122 @@ if (heartGrid) {
     heartGrid.appendChild(heart);
   }
 }
+
+// 2. Mobile navigation toggle
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+
+if (menuToggle && mobileNav) {
+  menuToggle.addEventListener('click', () => {
+    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+    mobileNav.hidden = isExpanded;
+  });
+
+  mobileNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      mobileNav.hidden = true;
+    });
+  });
+}
+
+// 3. Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('visible'));
+}
+
+// 4. Toast helper
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(message) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+// 5. Copy email button
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener('click', async () => {
+    const email = copyEmailBtn.dataset.email || 'nakshatra.ahire9106@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+      copyEmailBtn.textContent = 'Copied!';
+      showToast('Email copied to clipboard');
+      setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 1800);
+    } catch {
+      showToast('Copy manually: ' + email);
+    }
+  });
+}
+
+// 6. Placeholder project links feedback
+document.querySelectorAll('.placeholder-link').forEach((link) => {
+  if (link.getAttribute('href') === '#') {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const label = link.dataset.label || 'Project link';
+      showToast(`${label} — add your URL in index.html`);
+    });
+  }
+});
+
+// 7. Contact form handling (Formspree-ready)
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const action = contactForm.getAttribute('action') || '';
+    if (action.includes('YOUR_FORM_ID')) {
+      if (formStatus) {
+        formStatus.textContent = 'Add your Formspree form ID in index.html to enable live submissions.';
+      }
+      showToast('Formspree ID not set yet');
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const response = await fetch(action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { Accept: 'application/json' },
+      });
+      if (response.ok) {
+        contactForm.reset();
+        if (formStatus) formStatus.textContent = 'Message sent! Thanks for reaching out.';
+        showToast('Message sent');
+      } else if (formStatus) {
+        formStatus.textContent = 'Could not send right now. Please email directly.';
+      }
+    } catch {
+      if (formStatus) formStatus.textContent = 'Network error. Please try again.';
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
+
+// 8. Footer year
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());
